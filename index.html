@@ -586,10 +586,11 @@
 </head>
 
 <body>
-  <canvas id="nieve" aria-hidden="true"></canvas>
-  <audio autoplay loop>
+  <audio id="musica" loop preload="auto">
     <source src="./Audios/index.mp3" type="audio/mpeg">
   </audio>
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
   <header>
     <h1 id="titulo"></h1>
     <p class="sub" id="subtitulo"></p>
@@ -749,6 +750,19 @@
     const TEST = CONFIG.modoPrueba || params.has("test");
     const CLAVE = "sorpresas-abiertas-v1";
 
+
+    //Audio
+    window.addEventListener("load", async () => {
+      const musica = document.getElementById("musica");
+
+      musica.volume = 0.5;
+
+      try {
+        await musica.play();
+      } catch (error) {
+        console.log("El navegador bloqueó la reproducción automática:", error);
+      }
+    });
 
     const $ = id => document.getElementById(id);
     function el(tag, clase, texto) {
